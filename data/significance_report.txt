@@ -1,0 +1,73 @@
+paired bootstrap, 2000 resamples, seed 0
+peptides: 11441
+ESM caches found: esm2_esm2_t12_35M_UR50D.npy, esm2_esm2_t30_150M_UR50D.npy
+  esm2_t12_35M_UR50D: dim 480
+  esm2_t30_150M_UR50D: dim 640
+clustered test set: 2289 peptides, 1881 active, 408 inactive
+
+==================================================================================
+POINT ESTIMATES (clustered split)
+==================================================================================
+  ESM esm2_t30_150M_UR50D + physchem + xgboost0.8543
+  ESM esm2_t30_150M_UR50D + xgboost         0.8452
+  ESM esm2_t12_35M_UR50D + physchem + xgboost0.8436
+  ESM esm2_t12_35M_UR50D + xgboost          0.8329
+  physchem + xgboost                        0.8323
+  physchem + logreg                         0.7671
+
+==================================================================================
+1. DOES ESM-2 BEAT PHYSICOCHEMICAL FEATURES?
+==================================================================================
+  ESM esm2_t12_35M_UR50D + physchem + xgboost
+    minus physchem + xgboost: +0.0113  95% CI [-0.0037, +0.0273]  p=0.153
+    -> NOT SHOWN (interval contains 0)
+  ESM esm2_t12_35M_UR50D + xgboost
+    minus physchem + xgboost: +0.0003  95% CI [-0.0170, +0.0177]  p=0.970
+    -> NOT SHOWN (interval contains 0)
+  ESM esm2_t30_150M_UR50D + physchem + xgboost
+    minus physchem + xgboost: +0.0219  95% CI [+0.0052, +0.0381]  p=0.012
+    -> REAL (interval excludes 0)
+  ESM esm2_t30_150M_UR50D + xgboost
+    minus physchem + xgboost: +0.0128  95% CI [-0.0037, +0.0290]  p=0.145
+    -> NOT SHOWN (interval contains 0)
+
+==================================================================================
+2. DOES ESM-2 MODEL SIZE MATTER?
+==================================================================================
+  ESM esm2_t30_150M_UR50D + xgboost
+    minus ESM esm2_t12_35M_UR50D + xgboost: +0.0127  95% CI [-0.0002, +0.0254]  p=0.054
+    -> NOT SHOWN (interval contains 0)
+
+==================================================================================
+3. IS THE LEAKAGE EFFECT REAL?
+==================================================================================
+  Two DIFFERENT test sets, so this cannot be paired. Each
+  interval is the spread of one split's own ROC-AUC; they are
+  compared by whether the intervals overlap, which is a
+  weaker test than the paired ones above.
+
+  physchem + xgboost
+    clustered 0.8323  95% CI [0.8105, 0.8550]
+    random    0.8568  95% CI [0.8362, 0.8759]
+    gap (random - clustered): +0.0244
+    -> intervals OVERLAP, gap not established
+
+  ESM esm2_t12_35M_UR50D+physchem + xgboost
+    clustered 0.8436  95% CI [0.8229, 0.8642]
+    random    0.8586  95% CI [0.8401, 0.8774]
+    gap (random - clustered): +0.0150
+    -> intervals OVERLAP, gap not established
+
+  ESM esm2_t30_150M_UR50D+physchem + xgboost
+    clustered 0.8543  95% CI [0.8327, 0.8762]
+    random    0.8658  95% CI [0.8464, 0.8843]
+    gap (random - clustered): +0.0115
+    -> intervals OVERLAP, gap not established
+
+==================================================================================
+HOW TO WRITE THIS UP
+==================================================================================
+  Quote the interval, not just the point estimate. An interval
+  containing 0 is a finding: it says the effect everyone
+  assumes is there is too small to detect with this much data.
+  That is a stronger claim than a number with no error bar.

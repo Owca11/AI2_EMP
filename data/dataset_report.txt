@@ -1,0 +1,83 @@
+DBAASP dataset build report
+==========================================================
+label rule: active MIC <= 32 ug/mL, inactive MIC >= 128 ug/mL
+measures kept: ['MIC']   targets: bacteria only
+
+records parsed : 25542
+kept           : 11441
+  active       : 9340
+  inactive     : 2101
+  ratio        : 4.45 : 1
+
+dropped:
+  non-standard amino acids                   4994
+  no usable bacterial MIC                    4276
+  gray zone                                  1721
+  duplicate sequence                         1493
+  length outside 5-60                         944
+  no sequence (multimer/multi-peptide)        671
+  not a monomer (Multimer)                      2
+
+activity measure types encountered (kept ones marked *):
+  * MIC                                  106304
+    MBC                                   11908
+    IC50                                   6935
+    -                                      5796
+    unknown                                3254
+    LC                                     1917
+    MIC50                                  1464
+    MFC                                    1069
+    MIC90                                   904
+    EC50                                    870
+    LD50                                    849
+    IC50 I                                  702
+    IC50 REP                                596
+    LC50                                    565
+    MEC                                     518
+
+units encountered (bacterial MIC only):
+  µM                                        55530
+  µg/ml                                     40727
+  None                                         21
+
+non-bacterial / unrecognised target genera (skipped):
+  -- if a real bacterial genus is in this list, add it to
+     BACTERIAL_GENERA at the top of this script and rerun.
+  Candida                                    6180
+  Cryptococcus                                694
+  Aspergillus                                 570
+  Fusarium                                    508
+  Saccharomyces                               325
+  Botrytis                                    158
+  Penicillium                                 149
+  Trichophyton                                144
+  Trichosporon                                133
+  Batrachochytrium                             76
+  Rhodotorula                                  72
+  Alternaria                                   66
+  Aureobasidium                                58
+  Neurospora                                   53
+  Rhizoctonia                                  49
+  Trichoderma                                  49
+  Colletotrichum                               43
+  Cladosporium                                 43
+  Pichia                                       41
+  Microsporum                                  40
+
+concentrations that could not be parsed (sample):
+  'NA' [None]                                   5
+  '1.6' [None]                                  2
+  '' [µM]                                       2
+  '' [µg/ml]                                    1
+  '3.1' [None]                                  1
+  '12.5' [None]                                 1
+  '8' [None]                                    1
+  '2-4' [None]                                  1
+  '>64' [None]                                  1
+  '16' [None]                                   1
+  '128' [None]                                  1
+  '50-100' [None]                               1
+
+length: min 5, median 17, max 60
+  mean length  active 18.9  inactive 17.0
+  mean charge  active +4.9  inactive +3.1

@@ -1,0 +1,83 @@
+DBAASP toxicity dataset build report
+==============================================================
+rule: toxic = more than 20% hemolysis at 100 ug/mL or below
+      non-toxic = at most 20% hemolysis, tested at 100 ug/mL or above
+target cells: erythrocytes only
+
+records parsed          : 25542
+with a hemolysis block  : 10878
+kept                    : 4532
+  toxic                 : 1230
+  non-toxic             : 3302
+  ratio                 : 0.37 : 1
+
+dropped:
+  no hemolysis/cytotoxicity data               8053
+  non-standard amino acids                     4994
+  ambiguous (neither rule satisfied)           3981
+  no usable erythrocyte measurement            1825
+  length outside 5-60                           944
+  no sequence                                   671
+  duplicate sequence                            540
+  not a monomer                                   2
+
+target cells encountered:
+  * Human erythrocytes                             9584
+  * Mouse erythrocytes                              898
+    Human keratinocytes HaCat                       811
+    Human embryonic kidney HEK293T cells            698
+  * Sheep erythrocytes                              651
+    Human embryonic kidney HEK293 cells             623
+  * Horse erythrocytes                              573
+  * Rabbit erythrocytes                             492
+  * Rat erythrocytes                                427
+    Human umbilical vein endothelial cells HUVEC    243
+  * Pig erythrocytes                                229
+    Mouse fibroblasts NIH 3T3                       226
+    Vero cells                                      215
+    Human PBMC                                      177
+  (* counted; the rest are cytotoxicity, not hemolysis)
+
+lysis measure groups encountered:
+  0-10% Hemolysis                                  4773
+  50-60% Hemolysis                                 3289
+  10-20% Hemolysis                                 2019
+  (none)                                            830
+  20-30% Hemolysis                                  603
+  90-100% Hemolysis                                 511
+  30-40% Hemolysis                                  301
+  40-50% Hemolysis                                  267
+  60-70% Hemolysis                                  163
+  80-90% Hemolysis                                  148
+  70-80% Hemolysis                                  134
+  MHC                                                15
+  90-100% Inhibition                                  1
+  50-60% Cytotoxicity                                 1
+
+units encountered:
+  µM                                               7805
+  µg/ml                                            4402
+  None                                                4
+
+hemolysis percentages that could not be parsed:
+  '-' / None                                        614
+  '' / None                                         215
+  'MHC' / 'MHC'                                      15
+
+concentrations that could not be parsed:
+  '20' [None]                                         1
+  '' [µM]                                             1
+  '512' [None]                                        1
+  '256' [None]                                        1
+  '>128' [None]                                       1
+
+sensitivity check, alternative HC50 <= 128 ug/mL rule:
+  non-toxic (HC50 > 128)                           2134
+  toxic (HC50 <= 128)                              1459
+  (measurement counts near the 50% band, not peptide counts)
+
+mean length  toxic 18.6  non-toxic 17.5
+mean charge  toxic +4.0  non-toxic +4.8
+
+==============================================================
+Next: 05_cluster_split.py --tag tox, then 06 / 07 --tag tox

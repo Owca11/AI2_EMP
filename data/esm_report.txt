@@ -1,0 +1,82 @@
+peptides: 11441   active: 9340   inactive: 2101
+
+ESM-2 embeddings
+  loaded cached embeddings from data\esm2_esm2_t30_150M_UR50D.npy (11441, 640)
+  physchem + logreg on clustered: 0.1s
+  physchem + xgboost on clustered: 0.6s
+  ESM-2 + logreg on clustered: 0.6s
+  ESM-2 + xgboost on clustered: 5.9s
+  ESM-2 + physchem + logreg on clustered: 1.0s
+  ESM-2 + physchem + xgboost on clustered: 6.0s
+  physchem + logreg on random: 0.0s
+  physchem + xgboost on random: 0.5s
+  ESM-2 + logreg on random: 0.6s
+  ESM-2 + xgboost on random: 5.9s
+  ESM-2 + physchem + logreg on random: 1.0s
+  ESM-2 + physchem + xgboost on random: 6.0s
+
+========================================================================================
+ACTIVITY MODELS  (esm2_t30_150M_UR50D)
+========================================================================================
+model                       split        ROC-AUC   spec  recall     F1   Brier  test n
+----------------------------------------------------------------------------------------
+all-positive (trivial)      clustered      0.500  0.000   1.000  0.902   0.147    2289
+physchem + logreg           clustered      0.767  0.689   0.711  0.799   0.190    2289
+physchem + xgboost          clustered      0.836  0.672   0.858  0.890   0.136    2289
+ESM-2 + logreg              clustered      0.799  0.672   0.807  0.859   0.159    2289
+ESM-2 + xgboost             clustered      0.843  0.608   0.891  0.902   0.117    2289
+ESM-2 + physchem + logreg   clustered      0.799  0.662   0.810  0.860   0.159    2289
+ESM-2 + physchem + xgboost  clustered      0.848  0.618   0.899  0.907   0.116    2289
+all-positive (trivial)      random         0.500  0.000   1.000  0.898   0.151    2288
+physchem + logreg           random         0.758  0.697   0.710  0.798   0.197    2288
+physchem + xgboost          random         0.858  0.714   0.840  0.882   0.135    2288
+ESM-2 + logreg              random         0.815  0.697   0.794  0.853   0.161    2288
+ESM-2 + xgboost             random         0.861  0.636   0.871  0.892   0.119    2288
+ESM-2 + physchem + logreg   random         0.820  0.702   0.797  0.855   0.160    2288
+ESM-2 + physchem + xgboost  random         0.865  0.652   0.866  0.891   0.118    2288
+
+spec = recall on the INACTIVE class (does it spot weak peptides?)
+
+======================================================================================
+DOES ESM-2 EARN ITS PLACE? (clustered split only)
+======================================================================================
+  ESM-2 + physchem + xgboost    0.848
+  ESM-2 + xgboost               0.843
+  physchem + xgboost            0.836
+  ESM-2 + physchem + logreg     0.799
+  ESM-2 + logreg                0.799
+  physchem + logreg             0.767
+  all-positive (trivial)        0.500
+
+  best physicochemical : 0.836
+  best with ESM-2      : 0.848
+  difference           : +0.012
+
+  This is BEST-vs-BEST. Comparing ESM-2 under one classifier
+  against physicochemical features under a weaker one would
+  manufacture a win. A difference under about 0.02 is not a
+  result at this sample size -- say so plainly.
+
+======================================================================================
+LEAKAGE EFFECT (random ROC-AUC minus clustered ROC-AUC)
+======================================================================================
+  ESM-2 + logreg                  +0.016
+  ESM-2 + physchem + logreg       +0.020
+  ESM-2 + physchem + xgboost      +0.017
+  ESM-2 + xgboost                 +0.018
+  physchem + logreg               -0.009
+  physchem + xgboost              +0.022
+
+  Watch whether the gap grows with model capacity: a flexible
+  model can memorise families, a linear one largely cannot.
+
+  Positive = the random split flatters the model. This column
+  is the project's headline finding. Report the clustered
+  numbers as real performance and this gap as the reason why.
+
+======================================================================================
+FINAL MODEL FOR THE APP
+======================================================================================
+  trained on all 11441 peptides (xgboost) -> models\activity_model.pkl
+  No test score for this one: nothing is held out. It exists
+  to serve predictions, not to be quoted in the report.

@@ -1,0 +1,114 @@
+repeats: 12   test fraction: 0.2
+peptides: 11441   clusters: 5025
+feature sets: ['physchem', 'ESM esm2_t12_35M_UR50D + physchem', 'ESM esm2_t30_150M_UR50D + physchem', 'ESM esm2_t33_650M_UR50D + physchem']
+
+Each seed produces one clustered split AND one random split,
+so the two scores form a pair and the gap can be tested.
+  seed 1000  random-split leakage  65.3%
+    physchem: clustered 0.8321  random 0.8737  gap +0.0417
+    ESM esm2_t12_35M_UR50D + physchem: clustered 0.8445  random 0.8811  gap +0.0366
+    ESM esm2_t30_150M_UR50D + physchem: clustered 0.8531  random 0.8839  gap +0.0308
+    ESM esm2_t33_650M_UR50D + physchem: clustered 0.8549  random 0.8921  gap +0.0372
+  seed 1001  random-split leakage  64.5%
+    physchem: clustered 0.8371  random 0.8641  gap +0.0270
+    ESM esm2_t12_35M_UR50D + physchem: clustered 0.8464  random 0.8786  gap +0.0322
+    ESM esm2_t30_150M_UR50D + physchem: clustered 0.8480  random 0.8755  gap +0.0275
+    ESM esm2_t33_650M_UR50D + physchem: clustered 0.8541  random 0.8808  gap +0.0267
+  seed 1002  random-split leakage  65.4%
+    physchem: clustered 0.8344  random 0.8626  gap +0.0282
+    ESM esm2_t12_35M_UR50D + physchem: clustered 0.8428  random 0.8654  gap +0.0226
+    ESM esm2_t30_150M_UR50D + physchem: clustered 0.8516  random 0.8710  gap +0.0194
+    ESM esm2_t33_650M_UR50D + physchem: clustered 0.8505  random 0.8754  gap +0.0249
+  seed 1003  random-split leakage  65.3%
+    physchem: clustered 0.8330  random 0.8608  gap +0.0278
+    ESM esm2_t12_35M_UR50D + physchem: clustered 0.8446  random 0.8690  gap +0.0244
+    ESM esm2_t30_150M_UR50D + physchem: clustered 0.8465  random 0.8765  gap +0.0300
+    ESM esm2_t33_650M_UR50D + physchem: clustered 0.8538  random 0.8848  gap +0.0311
+  seed 1004  random-split leakage  63.5%
+    physchem: clustered 0.8303  random 0.8620  gap +0.0318
+    ESM esm2_t12_35M_UR50D + physchem: clustered 0.8411  random 0.8734  gap +0.0323
+    ESM esm2_t30_150M_UR50D + physchem: clustered 0.8457  random 0.8722  gap +0.0265
+    ESM esm2_t33_650M_UR50D + physchem: clustered 0.8509  random 0.8742  gap +0.0233
+  seed 1005  random-split leakage  64.9%
+    physchem: clustered 0.8365  random 0.8697  gap +0.0333
+    ESM esm2_t12_35M_UR50D + physchem: clustered 0.8446  random 0.8799  gap +0.0353
+    ESM esm2_t30_150M_UR50D + physchem: clustered 0.8532  random 0.8796  gap +0.0264
+    ESM esm2_t33_650M_UR50D + physchem: clustered 0.8541  random 0.8776  gap +0.0236
+  seed 1006  random-split leakage  64.8%
+    physchem: clustered 0.8363  random 0.8552  gap +0.0190
+    ESM esm2_t12_35M_UR50D + physchem: clustered 0.8487  random 0.8537  gap +0.0050
+    ESM esm2_t30_150M_UR50D + physchem: clustered 0.8512  random 0.8577  gap +0.0066
+    ESM esm2_t33_650M_UR50D + physchem: clustered 0.8531  random 0.8677  gap +0.0146
+  seed 1007  random-split leakage  65.0%
+    physchem: clustered 0.8323  random 0.8756  gap +0.0434
+    ESM esm2_t12_35M_UR50D + physchem: clustered 0.8468  random 0.8790  gap +0.0322
+    ESM esm2_t30_150M_UR50D + physchem: clustered 0.8517  random 0.8755  gap +0.0237
+    ESM esm2_t33_650M_UR50D + physchem: clustered 0.8555  random 0.8833  gap +0.0278
+  seed 1008  random-split leakage  63.3%
+    physchem: clustered 0.8343  random 0.8770  gap +0.0426
+    ESM esm2_t12_35M_UR50D + physchem: clustered 0.8438  random 0.8889  gap +0.0451
+    ESM esm2_t30_150M_UR50D + physchem: clustered 0.8513  random 0.8884  gap +0.0371
+    ESM esm2_t33_650M_UR50D + physchem: clustered 0.8536  random 0.8928  gap +0.0392
+  seed 1009  random-split leakage  63.5%
+    physchem: clustered 0.8321  random 0.8814  gap +0.0493
+    ESM esm2_t12_35M_UR50D + physchem: clustered 0.8474  random 0.8670  gap +0.0196
+    ESM esm2_t30_150M_UR50D + physchem: clustered 0.8486  random 0.8779  gap +0.0292
+    ESM esm2_t33_650M_UR50D + physchem: clustered 0.8540  random 0.8782  gap +0.0242
+  seed 1010  random-split leakage  62.6%
+    physchem: clustered 0.8352  random 0.8682  gap +0.0331
+    ESM esm2_t12_35M_UR50D + physchem: clustered 0.8510  random 0.8774  gap +0.0264
+    ESM esm2_t30_150M_UR50D + physchem: clustered 0.8511  random 0.8746  gap +0.0235
+    ESM esm2_t33_650M_UR50D + physchem: clustered 0.8546  random 0.8870  gap +0.0324
+  seed 1011  random-split leakage  64.0%
+    physchem: clustered 0.8343  random 0.8636  gap +0.0293
+    ESM esm2_t12_35M_UR50D + physchem: clustered 0.8493  random 0.8714  gap +0.0221
+    ESM esm2_t30_150M_UR50D + physchem: clustered 0.8499  random 0.8674  gap +0.0175
+    ESM esm2_t33_650M_UR50D + physchem: clustered 0.8532  random 0.8748  gap +0.0216
+
+================================================================================
+THE LEAKAGE EFFECT, TESTED PROPERLY
+================================================================================
+
+  physchem + xgboost
+    clustered  0.8340 (sd 0.0021)
+    random     0.8678 (sd 0.0078)
+    mean gap   +0.0339  95% CI [+0.0289, +0.0388]
+    gap positive in 12/12 seeds
+    -> REAL: the random split inflates the score.
+
+  ESM esm2_t12_35M_UR50D + physchem + xgboost
+    clustered  0.8459 (sd 0.0029)
+    random     0.8737 (sd 0.0092)
+    mean gap   +0.0278  95% CI [+0.0220, +0.0336]
+    gap positive in 12/12 seeds
+    -> REAL: the random split inflates the score.
+
+  ESM esm2_t30_150M_UR50D + physchem + xgboost
+    clustered  0.8502 (sd 0.0024)
+    random     0.8750 (sd 0.0078)
+    mean gap   +0.0248  95% CI [+0.0204, +0.0292]
+    gap positive in 12/12 seeds
+    -> REAL: the random split inflates the score.
+
+  ESM esm2_t33_650M_UR50D + physchem + xgboost
+    clustered  0.8535 (sd 0.0015)
+    random     0.8807 (sd 0.0076)
+    mean gap   +0.0272  95% CI [+0.0233, +0.0311]
+    gap positive in 12/12 seeds
+    -> REAL: the random split inflates the score.
+
+  mean contamination of the random split's test set: 64.3%
+  (the clustered split is 0% by construction)
+
+================================================================================
+SEED NOISE, NOW MEASURED
+================================================================================
+  physchem                                sd across seeds 0.0021
+  ESM esm2_t12_35M_UR50D + physchem       sd across seeds 0.0029
+  ESM esm2_t30_150M_UR50D + physchem      sd across seeds 0.0024
+  ESM esm2_t33_650M_UR50D + physchem      sd across seeds 0.0015
+
+  Compare this standard deviation with the effect sizes you
+  are claiming. If an effect is smaller than the spread caused
+  by reshuffling the data, it is not a finding -- and a single
+  split cannot tell you which it is.

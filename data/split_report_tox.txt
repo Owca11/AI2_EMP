@@ -1,0 +1,63 @@
+
+==============================================================
+1. Dataset
+==============================================================
+  peptides : 4532
+  active   : 1230
+  inactive : 3302
+  wrote data\peptides_tox.fasta
+
+==============================================================
+2. MMseqs2 clustering at 40% identity
+==============================================================
+command:
+  C:\Users\mag2m\Desktop\mmseqs\mmseqs.bat easy-cluster data\peptides_tox.fasta data\mmseqs_tox\clu data\mmseqs_tox\tmp --min-seq-id 0.4 -c 0.8 --cov-mode 1 -s 7.5 -k 5 --alignment-mode 3 --max-seqs 1000
+
+mmseqs output (last lines):
+  rmdb data/mmseqs_tox/tmp/957801902616870061/input -v 3 
+  
+  Time for processing: 0h 0m 0s 6ms
+  rmdb data/mmseqs_tox/tmp/957801902616870061/input_h -v 3 
+  
+  Time for processing: 0h 0m 0s 4ms
+  rmdb data/mmseqs_tox/tmp/957801902616870061/clu_seqs -v 3 
+  
+  Time for processing: 0h 0m 0s 13ms
+  rmdb data/mmseqs_tox/tmp/957801902616870061/clu_rep -v 3 
+  
+  Time for processing: 0h 0m 0s 5ms
+  rmdb data/mmseqs_tox/tmp/957801902616870061/clu -v 3 
+  
+  Time for processing: 0h 0m 0s 15ms
+
+  sequences clustered : 4532
+  clusters            : 2144
+  singletons          : 1566 (73% of clusters)
+  largest cluster     : 69
+  biggest cluster sizes: 69, 59, 48, 43, 42, 35, 34, 34
+
+==============================================================
+3. Splits
+==============================================================
+  CLUSTERED split (use this one)
+    train   3625  active   987  inactive  2638
+    test     907  active   243  inactive   664
+    test peptides with a >=ID-threshold relative in train: 0/907 (0.0%)
+
+  RANDOM split (for comparison only)
+    train   3626  active   996  inactive  2630
+    test     906  active   234  inactive   672
+    test peptides with a >=ID-threshold relative in train: 543/906 (59.9%)
+
+==============================================================
+4. The leakage your project is about
+==============================================================
+  random split   : 59.9% of test peptides have a close
+                   relative sitting in the training set
+  clustered split: 0.0%
+
+  Every one of those is a peptide the model can get right by
+  recognition rather than by generalisation. Train on both
+  splits and report both scores: the gap is your result.
+
+Wrote data\splits_tox.csv
