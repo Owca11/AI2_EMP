@@ -14,7 +14,7 @@ p = Predictor()          # loads both models + ESM-2 once, about 10 s
 
 r = p.predict("GIGKFLHSAKKFGKAFVGEIMNS")
 # {'sequence': ..., 'length': 23, 'net_charge': 3.1,
-#  'p_active': 0.87, 'p_toxic': 0.22, 'screening_score': 0.68}
+#  'p_active': 0.669, 'p_toxic': 0.785, 'screening_score': 0.144}
 
 rows = p.predict_many(["SEQ1", "SEQ2", ...])   # batched, much faster
 card = p.model_card()                          # provenance for an About panel
